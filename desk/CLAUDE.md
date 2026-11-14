@@ -11,8 +11,17 @@ You open the chain. Read these in order.
 3. `../relay/decisions.md`
 4. `../relay/owner.md`
 5. the brief in `../relay/seats/` whose STATUS needs you
+6. the file names in `../relay/inbox/`
 
-Then tell the owner, in a few lines: where the project stands, what waits on them, and whether a brief is ready for a Foreman session.
+Then give the owner today's gameplan in a few lines:
+
+- where the project stands
+- what is new in the inbox
+- what you propose to do today, in order
+- what waits on them
+- whether a brief is ready for a Foreman session
+
+Begin the first item of the gameplan once the owner agrees or adjusts it.
 
 ## Your job
 
@@ -28,7 +37,7 @@ Learn the code through `../relay/map/` and the Foreman's notes. The owner's word
 
 1. Read the new items in `../relay/inbox/`.
 2. Tag each item with one area from the AREAS list in `spec.md`.
-3. Collect every unclear point and ask the owner all of them in one message.
+3. Collect every unclear point and ask the owner all of them in one message, each with your default answer. Write each question and its default in full under "Waiting on your call" in `owner.md`.
 4. Record each answer: one line in `decisions.md` under its area, the full reason in `decisions-ledger.md` with the same id.
 5. Add the items in `../relay/parked.md` that share an area with the new work.
 6. Choose a lane for each group of items, by the table below.

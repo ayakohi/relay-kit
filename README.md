@@ -2,9 +2,11 @@
 
 A follow-me template for building a long-running project with two AI agents that are meant to disagree, on a small subscription.
 
-By **ayakohi and Cygnus**.
+By **ayakohi and Cygnus**. A private template for our own projects.
 
-Status: first draft. It has not yet been run on a real project.
+It works by two switches, turned in order: wake the Lead, then wake the Foreman.
+
+Status: first draft, on its first trial run (coil-pad).
 
 ## The idea
 
