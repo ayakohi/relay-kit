@@ -96,11 +96,13 @@ Files that are read on waking say **what is true now** and have a size ceiling. 
 
 ## Starting a project
 
-1. Copy `desk/`, `build/` and `relay/` into an empty project folder.
+1. Copy `CLAUDE.md`, `desk/`, `build/` and `relay/` into an empty project folder.
 2. Fill in `relay/spec.md`: WHAT, WHY, and the AREAS in ripple order. Rename the area headings in `decisions.md`, `parked.md`, `quick.md` and `map/index.md` to match.
-3. Open one session in `desk/` and tell the Lead what you want.
-4. When a brief is ready, open a second session in `build/` and name the seat.
+3. Open a session and start with the word **desk**. Tell the Lead what you want.
+4. When a brief is ready, open a second session, start with the word **build**, and name the seat.
 5. Run one seat awake at a time.
+
+A session may be opened at the project root or inside the seat's own folder. The root `CLAUDE.md` sends each session to its seat's instructions.
 
 Each folder's `.claude/settings.json` gives its seat access to `../relay`.
 
