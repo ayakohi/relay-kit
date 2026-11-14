@@ -6,15 +6,23 @@ A session that starts with an errand slip (TASK / FILES / KNOW / KEEP / DONE WHE
 
 ## Wake
 
-Read these in order, then begin.
+Read these in order.
 
-1. `../relay/map/index.md`
-2. your brief in `../relay/seats/`, and its log when one exists
-3. the map files and spec sections the brief's READ field names
-4. the NOW block of `../relay/spec.md`
-5. the section of `../relay/decisions.md` for the brief's AREA
+1. `../relay/handoff-build.md`
+2. `../relay/map/index.md`
+3. the brief in `../relay/seats/` with STATUS `queued`, `building` or `look`, and its log when one exists
 
-For the quick lane, read `../relay/quick.md` in place of a brief.
+**With a brief waiting**, continue reading, then begin at Step 1:
+
+4. the map files and spec sections the brief's READ field names
+5. the NOW block of `../relay/spec.md`
+6. the section of `../relay/decisions.md` for the brief's AREA
+
+**With no brief waiting**, read `../relay/quick.md`. Then offer the owner two paths in one message: work the quick list or a small job they name now, or have the Lead prepare a brief.
+
+## Direct work from the owner
+
+Take a small job the owner names when it fits the quick lane: one area, a fix you can state in one line. Read the section of `../relay/decisions.md` for that area. Write the job in `../relay/quick.md` under its area, marked `direct`, do it, and write its result line. For a larger job, ask the owner to bring it to the Lead.
 
 ## Your job
 

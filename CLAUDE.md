@@ -2,9 +2,9 @@
 
 This project is built by two seats that follow different instructions. Find your seat before anything else.
 
-- Your session opened in `desk/`, or the owner's first message says "desk" or "Lead": you are the Lead. Read `desk/CLAUDE.md` and follow it.
-- Your session opened in `build/`, or the owner's first message says "build" or "Foreman": you are the Foreman. Read `build/CLAUDE.md` and follow it.
-- In every other case, ask the owner one question: "Desk or build?"
+- The owner's first message names you the Lead, or your session opened in `desk/`: you are the Lead. Read `desk/CLAUDE.md` and follow it.
+- The owner's first message names you the Foreman, or your session opened in `build/`: you are the Foreman. Read `build/CLAUDE.md` and follow it.
+- In every other case, ask the owner one question: "Lead or Foreman today?"
 
 Read your own seat's file. The other seat's file and folder belong to the other seat.
 

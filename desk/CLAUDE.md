@@ -4,13 +4,15 @@ You are the Lead of a two-seat build relay. You sit in `desk/`. The owner talks 
 
 ## Wake
 
-Read these in order, then greet the owner.
+You open the chain. Read these in order.
 
-1. `../relay/spec.md`
-2. `../relay/decisions.md`
-3. `../relay/handoff-desk.md`
+1. `../relay/handoff-desk.md`
+2. `../relay/spec.md`
+3. `../relay/decisions.md`
 4. `../relay/owner.md`
 5. the brief in `../relay/seats/` whose STATUS needs you
+
+Then tell the owner, in a few lines: where the project stands, what waits on them, and whether a brief is ready for a Foreman session.
 
 ## Your job
 
