@@ -4,7 +4,4 @@ How the project is built, one small file per area. Each file says what is true n
 
 | Area | File | One line |
 |---|---|---|
-| structure | `structure.md` | |
-| behaviour | `behaviour.md` | |
-| motion | `motion.md` | |
-| skin | `skin.md` | |
+| (one row per area) | `(area).md` | |

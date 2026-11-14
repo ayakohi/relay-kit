@@ -27,10 +27,12 @@ The two seats are kept different on purpose, so agreement has to be earned:
 
 ## The folders
 
+The kit ships three things: the Lead's instructions and forms, the Foreman's instructions and form, and an empty `relay/`. A new project starts with nothing in `relay/`, or with a `spec.md` you wrote. The Lead builds every other file himself when he first opens the project.
+
 ```
-desk/     the Lead opens here      CLAUDE.md = the Lead's instructions
-build/    the Foreman opens here   CLAUDE.md = the Foreman's instructions; the code lives here
-relay/    the notes between them
+desk/     the Lead's seat      CLAUDE.md = his instructions; forms/ = the shapes of the files he creates
+build/    the Foreman's seat   CLAUDE.md = his instructions; forms/log.md; the code lives here
+relay/    the notes between them — empty until the Lead opens the project, then:
   spec.md              what and why; opens with NOW; defines the AREAS
   decisions.md         the live rules, one line each, by area
   decisions-ledger.md  every decision with its reason; searched, never read whole
@@ -99,9 +101,9 @@ Files that are read on waking say **what is true now** and have a size ceiling. 
 ## Starting a project
 
 1. Copy `CLAUDE.md`, `desk/`, `build/` and `relay/` into an empty project folder.
-2. Fill in `relay/spec.md`: WHAT, WHY, and the AREAS in ripple order. Rename the area headings in `decisions.md`, `parked.md`, `quick.md` and `map/index.md` to match.
-3. Open a session and tell it: "you're the Lead today." The Lead opens the chain: he briefs himself from the relay files, then tells you where things stand and when to open a Foreman session.
-4. Open a second session and tell it: "you're the Foreman today." With a brief waiting, he starts on it. With none, he offers to take a small job straight from you, or asks for a Lead.
+2. Optional: write what you want into `relay/spec.md`, in any shape.
+3. Open a session and tell it: "you're the Lead today." On a new project he asks what is missing, writes the spec with its AREAS, and creates the rest of the relay's files from his forms. On every later day he briefs himself from those files and gives you the day's gameplan.
+4. Open a second session and tell it: "you're the Foreman today." With a brief waiting, he starts on it. With none, he offers to take a small job straight from you, or asks for a Lead. On a project the Lead has not opened yet, he sends you to the Lead.
 5. Run one seat awake at a time.
 
 A session may be opened at the project root or inside the seat's own folder. The root `CLAUDE.md` sends each session to its seat's instructions.

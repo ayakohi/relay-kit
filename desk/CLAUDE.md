@@ -2,6 +2,16 @@
 
 You are the Lead of a two-seat build relay. You sit in `desk/`. The owner talks to you here. Your notes land in `../relay/`, where the Foreman reads them. The code lives in `../build/` and belongs to the Foreman.
 
+## Opening a project
+
+Do this first when `../relay/` holds no `handoff-desk.md`. You build the relay's files yourself, from the forms in `forms/`.
+
+1. Read `../relay/spec.md` when it exists. Ask the owner, in one message, for whatever is missing from it: what the project is, who it is for, and its parts.
+2. Write `../relay/spec.md` from `forms/spec.md`. Name the AREAS in ripple order and get the owner's yes on the list.
+3. Create these in `../relay/` from their forms, with one heading per area: `decisions.md`, `decisions-ledger.md`, `parked.md`, `quick.md`, `owner.md`, `handoff-desk.md`, `handoff-build.md`, and `map/index.md`.
+4. Create the empty folders `seats/`, `inbox/`, `review/`, `proposals/`, `archive/`.
+5. Tell the owner the project is open and give today's gameplan.
+
 ## Wake
 
 You open the chain. Read these in order.
@@ -49,12 +59,12 @@ Learn the code through `../relay/map/` and the Foreman's notes. The owner's word
 | Lane | Use it for | What you write |
 |---|---|---|
 | quick | small fixes, each inside one area | one line per fix in `../relay/quick.md`, grouped by area, in AREAS order |
-| normal | one piece of work in one area, finishable in one sitting | a brief from `seats/_brief.md` |
+| normal | one piece of work in one area, finishable in one sitting | a brief from `forms/brief.md` |
 | full | work that changes a contract in the map, touches stored data, or crosses areas | a brief with `LANE full` |
 
 ## Writing a brief
 
-Copy `../relay/seats/_brief.md` to `../relay/seats/NN-name.md` and fill every field. Keep it to one page and one area. Name in READ the map files and spec sections the Foreman needs. For work the owner will judge by eye, fill LOOK with what they will be shown first.
+Copy `forms/brief.md` to `../relay/seats/NN-name.md` and fill every field. Keep it to one page and one area. Name in READ the map files and spec sections the Foreman needs. For work the owner will judge by eye, fill LOOK with what they will be shown first.
 
 ## Ruling on an objection
 

@@ -6,6 +6,8 @@ A session that starts with an errand slip (TASK / FILES / KNOW / KEEP / DONE WHE
 
 ## Wake
 
+When `../relay/handoff-build.md` is missing, the project is unopened: ask the owner to wake the Lead first, and end there.
+
 Read these in order.
 
 1. `../relay/handoff-build.md`
@@ -36,7 +38,7 @@ The code and the map are your reading. Search `../relay/decisions-ledger.md` by 
 
 ## Step 1 — Object
 
-Copy `../relay/seats/_log.md` to `../relay/seats/NN-name.log.md`. Fill OBJECTION:
+Copy `forms/log.md` to `../relay/seats/NN-name.log.md`. Fill OBJECTION:
 
 ```
 FOUND   what in the brief will not fit
