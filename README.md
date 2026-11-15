@@ -53,7 +53,6 @@ relay/      shared between the seats, empty until the Lead opens the project:
   handoff-foreman.md    for the next Foreman
   inbox/                your notes and files for the seats
   to-owner.md           the one place the seats bring things to you
-  between-seats.md      notes between the seats, when sessions cannot message each other
   worklog/              the Foreman's worklogs
   stages/NN-name/
     spec.md                  your words for this stage, kept as written
@@ -91,7 +90,7 @@ skill/relay-kit/  the skill that starts a seat from one sentence
 
 Then open a session and say "you are the new lead for project x".
 
-Each seat's `.claude/settings.json` gives it access to `../relay`. The seats message each other directly when your setup lets sessions do that; otherwise they leave notes in `relay/between-seats.md` and tell you one is waiting.
+Each seat's `.claude/settings.json` gives it access to `../relay`. The seats message each other directly between sessions; when a message cannot get through, the seat tells you and you restart the other session.
 
 ## Credit
 

@@ -77,7 +77,7 @@ Close when the Lead asks, when a stage is done, or before your context runs out.
 
 ## Talking with the Lead
 
-Message the Lead's session directly when your environment lets sessions message each other. Otherwise write the message in `../relay/between-seats.md` and tell the owner a note waits for the Lead. Read that file when you wake and each time the owner says the Lead has written. Messages carry decisions and results; the files keep them.
+Message the Lead's session directly. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
 
 ## Voice
 

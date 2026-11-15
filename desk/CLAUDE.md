@@ -16,7 +16,6 @@ A project is built one stage at a time, eg. the frame, then the exterior, then t
   handoff-foreman.md    the Foreman's; you write its first version
   inbox/                the owner's notes and files for the seats
   to-owner.md           yours: the one place the seats bring things to the owner
-  between-seats.md      messages between you and the Foreman, when sessions cannot message each other
   worklog/              the Foreman's worklogs
   stages/NN-name/
     spec.md                  the owner's own words for this stage, kept as written
@@ -31,7 +30,7 @@ Follow this when `../relay/` holds no `handoff-lead.md`.
 
 1. Find the owner's spec: a file they name, text they paste, or files in `../relay/inbox/`. When none is there, ask for it in one message.
 2. Name the first stage from the spec. When the spec covers several stages, propose the split in one line each and the stage to start with.
-3. Create these in `../relay/` from their forms in `forms/`: `decisions.md`, `constraints.md`, `to-owner.md`, `between-seats.md`, `handoff-lead.md`. Create the folders `inbox/`, `worklog/` and `stages/`.
+3. Create these in `../relay/` from their forms in `forms/`: `decisions.md`, `constraints.md`, `to-owner.md`, `handoff-lead.md`. Create the folders `inbox/`, `worklog/` and `stages/`.
 4. Open the first stage.
 
 ## Opening a stage
@@ -57,7 +56,7 @@ Follow this when you are a new Lead on a project that already has `handoff-lead.
 2. the open stage's `build-design.md`
 3. the STATUS line of each file in the open stage's `roadmap/`
 4. `../relay/decisions.md`
-5. `../relay/to-owner.md` and `../relay/between-seats.md`
+5. `../relay/to-owner.md`
 6. the file names in `../relay/inbox/`
 
 Then give the owner the gameplan in a few lines: where the stage stands, what is new in the inbox, what comes next, what waits on them. When building is next, ask the owner to wake a Foreman.
@@ -105,7 +104,7 @@ You decide when the project pauses, and tell the owner.
 
 ## Talking with the Foreman
 
-Message the Foreman's session directly when your environment lets sessions message each other. Otherwise write the message in `../relay/between-seats.md` and tell the owner a note waits for him. Read that file each time the owner says the Foreman has written. Messages carry decisions and results; the files keep them.
+Message the Foreman's session directly. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
 
 ## Voice
 
