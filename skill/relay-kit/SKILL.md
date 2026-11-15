@@ -28,7 +28,8 @@ Otherwise, pick the case that matches:
 1. **New project**: the folder is missing, or it holds no `relay/handoff-lead.md`.
    1. Create the folder when it is missing.
    2. Copy `CLAUDE.md`, `desk/`, `build/` and `relay/` from KIT into it. Keep any files already there. When a kit file shares a name with an existing file, stop and ask the owner which one stays.
-   3. Read the project's `desk/CLAUDE.md` and follow "Opening a project".
+   3. Run `git init` in the folder when it is not a git repository yet.
+   4. Read the project's `desk/CLAUDE.md` and follow "Opening a project".
 2. **Successor**: the folder holds `relay/handoff-lead.md`. Read the project's `desk/CLAUDE.md` and follow "Waking as successor".
 
 ## Foreman
