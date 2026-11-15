@@ -45,7 +45,7 @@ Follow this when `../relay/` holds no `handoff-lead.md`.
    Run it in bash from the stage's folder. Fold in the real findings. List the rest under CHECK, each with the reason it stays out.
 5. Gather every point the owner must settle, from your own reading and from the checker. Ask them in one message, each with your default answer. Write each one in `to-owner.md` under "Waiting on your call".
 6. Record each answer in `decisions.md` under Design. Set VERSION to `v1.0.0` and show the owner a short summary. The design is ready on their yes.
-7. Write `../relay/handoff-foreman.md` from `forms/handoff-foreman.md`: the open stage, the design's version, and his first job: argue with the design, then write the system relationship and the roadmap.
+7. Write `../relay/handoff-foreman.md` from `forms/handoff-foreman.md`: the open stage, the design's version, your session's name as other sessions see it, and his first job: argue with the design, then write the system relationship and the roadmap.
 8. Rewrite `handoff-lead.md`, then tell the owner: "The stage is set and the design is ready. Open a new session and tell it 'you're the foreman for <project>'. His handoff briefs him."
 
 ## Waking as successor
@@ -104,7 +104,7 @@ You decide when the project pauses, and tell the owner.
 
 ## Talking with the Foreman
 
-Message the Foreman's session directly. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+Keep the LEAD SESSION line of `../relay/handoff-foreman.md` set to your session's name exactly as other sessions see it; rewrite it whenever your session is renamed or a new Lead takes over. Reply to the Foreman at the address his messages arrive from. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
 
 ## Voice
 

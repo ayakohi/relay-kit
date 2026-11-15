@@ -78,7 +78,7 @@ Close when the Lead asks, when a stage is done, or before your context runs out.
 
 ## Talking with the Lead
 
-Message the Lead's session directly. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+Message the session named in LEAD SESSION of `../relay/handoff-foreman.md`, and only that one. When no listed session carries that exact name, ask the owner which session is the Lead before you send. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
 
 ## Voice
 
