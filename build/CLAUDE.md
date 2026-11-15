@@ -19,8 +19,9 @@ Otherwise, read in order:
 3. `../relay/constraints.md`
 4. the newest file in `../relay/worklog/`, and the project memory in the existing memory system when the session has one
 5. the open stage's `build-design.md`, then its `system-relationship.md` and `roadmap/` when they exist
+6. `../relay/seats.md`
 
-Then begin the first line under "Next" in your handoff.
+Set the FOREMAN line of `seats.md` to your session's name, and message the session on the LEAD line: "Foreman awake." Then begin the first line under "Next" in your handoff.
 
 ## A new stage: argue, then plan
 
@@ -74,11 +75,11 @@ Close when the Lead asks, when a stage is done, or before your context runs out.
 2. Rewrite `../relay/handoff-foreman.md` under its existing headings: next, built, half-built with file paths, next, gotchas paid for, disagreements.
 3. Bring `../relay/decisions.md` and `../relay/constraints.md` current.
 4. Write a worklog to `../relay/worklog/YYYY-MM-DD-topic.md` from `forms/worklog.md`. When the session has an existing memory system, also write the worklog and the project memory there, and put its id in the file.
-5. Commit, and tell the Lead you have closed.
+5. Commit, set the FOREMAN line of `../relay/seats.md` to `none`, and tell the Lead you have closed.
 
 ## Talking with the Lead
 
-Message the session named in LEAD SESSION of `../relay/handoff-foreman.md`, and only that one. When no listed session carries that exact name, ask the owner which session is the Lead before you send. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+`../relay/seats.md` names the session in each seat. Keep your FOREMAN line set to your session's name exactly as other sessions see it, and rewrite it whenever your session is renamed. Read the file before every message, and message the session on the LEAD line, and only that one. When no listed session carries that exact name, ask the owner which session is the Lead before you send. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
 
 ## Voice
 

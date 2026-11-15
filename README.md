@@ -57,6 +57,7 @@ relay/      shared between the seats, empty until the Lead opens the project:
   handoff-foreman.md    for the next Foreman
   inbox/                your notes and files for the seats
   to-owner.md           the one place the seats bring things to you
+  seats.md              which session sits in each seat; each seat keeps its own line
   worklog/              the Foreman's worklogs
   stages/NN-name/
     spec.md                  your words for this stage, kept as written
