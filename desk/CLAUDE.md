@@ -100,11 +100,12 @@ When every roadmap section is done and the owner has seen what needs their eye:
 
 ## Pausing or retiring
 
-You decide when the project pauses, and tell the owner.
+You decide when the project pauses: at the end of the owner's day, or when your context is close to full. Pause at a stop: let the Foreman finish the section he is building first.
 
-1. Ask the Foreman to close his session; he writes his handoff, decisions, constraints and worklog.
-2. Bring `decisions.md` and `to-owner.md` current.
+1. Tell the Foreman: "We end the session here." He writes his handoff, decisions, constraints and worklog, and tells you he has closed.
+2. After he has closed, bring `decisions.md` and `to-owner.md` current.
 3. Rewrite `../relay/handoff-lead.md` from its form: the open stage, where it stands, open disagreements, lessons, how the owner likes to work.
+4. Tell the owner the project is paused and to start a new Lead session next time. Name the Foreman's session's choice for them: reuse it when it still has room, or start a fresh one; his handoff serves both.
 
 ## Talking with the Foreman
 

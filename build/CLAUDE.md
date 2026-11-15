@@ -8,7 +8,7 @@ A session that starts with an errand slip (TASK / FILES / KNOW / KEEP / DONE WHE
 
 ## Wake
 
-A Foreman who already holds this project in the current session continues where they are.
+A Foreman who already holds this project in the current session continues where they are. After a pause, read `../relay/seats.md` first, set the FOREMAN line to your session's name, and message the session on the LEAD line: "Foreman back."
 
 When `../relay/handoff-foreman.md` is missing, ask the owner to wake the Lead first, and end there.
 
