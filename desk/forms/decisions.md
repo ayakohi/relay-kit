@@ -1,5 +1,9 @@
-# Decisions — the live rules
+# Decisions
 
-One line per rule that binds today, under its area, with its ledger id. Keep this file under 6 KB. The reason for each line lives in `decisions-ledger.md` under the same id.
+One line per decision: id, date, what was decided, and the reason. Rejected ideas stay, marked REJECTED, so no one proposes them again. The Lead records design decisions; the Foreman records technical ones.
 
-## (one heading per area, in AREAS order)
+eg. `D-004  2026-01-12  pages save on every change — the owner wants no save step`
+
+## Design
+
+## Technical

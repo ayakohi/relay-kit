@@ -1,120 +1,98 @@
 # relay-kit
 
-A follow-me template for building a long-running project with two AI agents that are meant to disagree, on a small subscription.
+A follow-me template for building a project with two Claude Code sessions: a **Lead** who holds the design and talks with you, and a **Foreman** who plans and builds. They argue with each other so you don't have to referee every step, and they bring you finished work and complete question lists instead of interrupting you mid-build.
 
-By **ayakohi and Cygnus**. A private template for our own projects.
+By **ayakohi and Cygnus**.
 
-It works by two switches, turned in order: wake the Lead, then wake the Foreman.
-
-Status: first draft, on its first trial run (coil-pad).
+Status: second draft, on its first trial run.
 
 ## The idea
 
-Two flagship agents with different instructions, sitting in different folders, who never chat. They pass short written notes through a third folder. A person, the **owner**, has the final say on anything that is seen or felt.
+| Seat | Folder | Job |
+|---|---|---|
+| **Lead** | `desk/` | Turns your messy spec into a build design, has it reviewed, argues with the Foreman, approves his plans, talks with you, decides when the project pauses. Never touches code. |
+| **Foreman** | `build/` | Argues with the design, writes how it fits the structure and the build plan, builds section by section, summons helpers, keeps the worklogs. |
+| **Runner** | `build/.claude/agents/runner.md` | A cheap helper the Foreman sends on one mechanical errand. |
+| **Checker** | a command-line tool | A model from another family that reviews the design, the plan and the code. Read-only. |
 
-| Seat | Folder | Model | Job |
-|---|---|---|---|
-| **Lead** | `desk/` | flagship | Holds what the owner wants and why. Scopes work, writes briefs, rules on objections. Never reads or writes code. |
-| **Foreman** | `build/` | flagship | The engineer. Tests each brief against the code, objects in writing, slices the work, builds. Never reads the project's history. |
-| **Runner** | spawned by the Foreman | cheap | Types one mechanical errand from a slip, then ends. |
-| **Checker** | a command-line tool | a different model family | Reviews the changes, and the plan on risky work. Read-only. |
+You talk with the Lead. You talk to the Foreman only to open or reopen his session.
 
-The two seats are kept different on purpose, so agreement has to be earned:
+## Stages
 
-- **Different reading.** The Lead reads decisions and the owner's words. The Foreman reads code and the map.
-- **Different duty.** The Lead answers for what the owner wants. The Foreman answers for whether it can work.
-- **An outside voice.** The Checker comes from another model family, so its blind spots are different from both.
+A project is built one stage at a time — eg. the frame of a house, then the exterior, then the interior. The whole kit runs on one stage: its own spec, design, plan and build. When a stage is done its design is sealed, and the next stage's design has to fit inside it.
+
+## Who owns what
+
+| File | Lead | Foreman |
+|---|---|---|
+| `spec.md` (yours, per stage) | reads as the source of truth | reads as the source of truth |
+| `build-design.md` | writes and governs | argues; changes go through the Lead |
+| `system-relationship.md` | reviews and approves | writes and keeps true to the code |
+| `roadmap/` | reviews and approves | writes and works through |
+| the code | no access | owns |
+| `worklog/` and project memory | — | owns |
+| `decisions.md` | design decisions | technical decisions; design conflicts go to the Lead |
+| `constraints.md` | design-level lines | owns |
+| helpers | — | summons and checks |
+| `handoff-lead.md` | writes | — |
+| `handoff-foreman.md` | writes the first version | writes from then on |
+| `inbox/`, `to-owner.md` | talks with you through them | sends his questions to the Lead |
 
 ## The folders
 
-The kit ships three things: the Lead's instructions and forms, the Foreman's instructions and form, and an empty `relay/`. A new project starts with nothing in `relay/`, or with a `spec.md` you wrote. The Lead builds every other file himself when he first opens the project.
+The kit ships the two seats' instructions and forms, and an empty `relay/`. The Lead fills `relay/` when he opens the project.
 
 ```
-desk/     the Lead's seat      CLAUDE.md = his instructions; forms/ = the shapes of the files he creates
-build/    the Foreman's seat   CLAUDE.md = his instructions; forms/log.md; the code lives here
-relay/    the notes between them — empty until the Lead opens the project, then:
-  spec.md              what and why; opens with NOW; defines the AREAS
-  decisions.md         the live rules, one line each, by area
-  decisions-ledger.md  every decision with its reason; searched, never read whole
-  map/                 how the project is built, one small file per area
-  seats/               one brief and one log per piece of work
-  quick.md             the lane for small fixes
-  parked.md            things noticed and set aside, by area
-  owner.md             the owner's own list
-  handoff-desk.md      for the next Lead
-  handoff-build.md     for the next Foreman
-  inbox/               the owner's notes and screenshots
-  review/              what the owner is asked to look at
-  proposals/           ideas waiting for a decision
-  archive/             finished work; never read on waking
+CLAUDE.md   sends each session to its seat
+desk/       the Lead: CLAUDE.md, forms/
+build/      the Foreman: CLAUDE.md, forms/, .claude/agents/, and the code
+relay/      shared between the seats, empty until the Lead opens the project:
+  decisions.md          design and technical decisions, with reasons; rejections stay
+  constraints.md        known limitations, constraints, dependencies
+  handoff-lead.md       for the next Lead
+  handoff-foreman.md    for the next Foreman
+  inbox/                your notes and files for the seats
+  to-owner.md           the one place the seats bring things to you
+  between-seats.md      notes between the seats, when sessions cannot message each other
+  worklog/              the Foreman's worklogs
+  stages/NN-name/
+    spec.md                  your words for this stage, kept as written
+    build-design.md          the Lead's design, sealed at v1.0.0
+    system-relationship.md   how the design fits the structure
+    roadmap/                 one file per section, in build order
+skill/relay-kit/  the skill that starts a seat from one sentence
 ```
 
-## Areas: how work stays in order
+## The lifecycle
 
-A project is divided into a few **areas**, listed in `spec.md` in ripple order: a change near the top of the list disturbs the areas below it. Layout comes before colour, because a width change moves everything and a colour change moves nothing.
+**Opening.** You say "you are the new lead for project x" and give him your spec. He copies the kit into the project folder, writes the build design, has the checker review it, asks you everything unclear in one message, and seals it at v1.0.0. He writes the Foreman's first handoff and tells you to open a Foreman.
 
-Every brief, decision, map file and parked note carries one area name. This does three jobs:
+**Planning.** The Foreman reads his handoff, argues with the design until he and the Lead agree, writes the system relationship and the roadmap, and has the checker review the plan. The Lead approves it and brings it to you. Building starts on your yes.
 
-- **Scope.** A piece of work stays inside one area.
-- **Order.** A mixed list of requests is sorted by area and worked top-down, so nothing is redone.
-- **Reading.** A seat reads only the map file and decisions for the area it is touching.
+**Building.** The Foreman builds the roadmap one section at a time, testing and checking each one, and reports each finished section to the Lead.
 
-Something noticed outside the current area is written in `parked.md` and left alone. It is picked up the next time that area is worked.
+**Questions.** When a decision is missing, the Foreman pauses only the sections that depend on it and keeps building the rest. His questions go to the Lead as one list at a stop. The Lead adds his own and brings you the whole list in `to-owner.md`, each question with a default answer.
 
-## State, not history
+**Closing a session.** The Foreman updates his handoff, decisions, constraints and worklog. The Lead decides when the project pauses and updates his own handoff.
 
-Files that are read on waking say **what is true now** and have a size ceiling. History goes to the ledger and the archive, which are searched when needed. A seat's log is never read by the next seat; when the seat closes, what it learned is rewritten into the map.
+**Coming back.**
+- Same Lead, same Foreman: carry on; nothing is reread.
+- New Foreman: he reads his handoff, decisions, constraints, the newest worklog and the stage's files.
+- New Lead, or a Lead after compaction: say "you are the new lead in the existing project x". He reads his handoff, the stage's design and roadmap, then asks you for a Foreman.
 
-| File | Ceiling |
-|---|---|
-| `spec.md` NOW block | 40 lines |
-| `decisions.md` | 6 KB |
-| each map file | 3 KB |
-| `handoff-desk.md` | 6 KB |
-| `handoff-build.md` | 2 KB |
-| a brief | one page |
-| a seat's LOG | 40 lines, then the seat is cut |
+**Next stage.** Bring a new spec. The Lead opens the next stage folder and designs it to fit inside the sealed ones.
 
-## The flow
+## Setting up
 
-**Three lanes, by size.**
+1. Put this repo somewhere, eg. `~/Projects/relay-kit`.
+2. Copy `skill/relay-kit/` into `~/.claude/skills/`, and set its KIT line to where this repo lives.
+3. Have a checker on the command line. The instructions use the Codex CLI in read-only mode; any CLI from another model family works if it can run read-only.
+4. If you use a memory system with Claude Code, the Foreman also writes his worklogs and project memory there. Without one, `relay/worklog/` holds them.
 
-| Lane | For | Steps |
-|---|---|---|
-| quick | small fixes | the Lead lists them by area in `quick.md`; the Foreman works down the list |
-| normal | one piece of work in one area | brief → objection → ruling → build → check → look → report |
-| full | risky work: contracts, stored data, several areas | the same, with the Checker reviewing the plan before building |
+Then open a session and say "you are the new lead for project x".
 
-**The exchange.** Each note is written once, in fixed fields.
-
-1. **Brief** (Lead): GOAL, SETTLED, OPEN, SCOPE, DONE WHEN, LOOK.
-2. **Objection** (Foreman): FOUND / REASON / NEED, or the word `none`. Saying nothing about a brief that cannot work counts as a defect.
-3. **Ruling** (Lead): ACCEPT, REJECT or MODIFY, with one reason.
-4. **Hold** (Foreman, only after a REJECT he still disputes): one line. Work halts and the owner arbitrates. There is one round, never a debate.
-5. **Build** (Foreman and Runners): one log line per step.
-6. **Check**: tests, then the Checker on the changes.
-7. **Look**: for visual work, the owner is shown a rough version early. The owner's verdict is recorded in their own words.
-8. **Report** (Foreman): SHIPPED, MEASURED, UNCHECKED, DISAGREE, FOR OWNER.
-
-**The owner's eye.** Agents report what was built and measured. They do not judge how it looks. A visual seat closes on the owner's verdict.
-
-## Starting a project
-
-1. Copy `CLAUDE.md`, `desk/`, `build/` and `relay/` into an empty project folder.
-2. Optional: write what you want into `relay/spec.md`, in any shape.
-3. Open a session and tell it: "you're the Lead today." On a new project he asks what is missing, writes the spec with its AREAS, and creates the rest of the relay's files from his forms. On every later day he briefs himself from those files and gives you the day's gameplan.
-4. Open a second session and tell it: "you're the Foreman today." With a brief waiting, he starts on it. With none, he offers to take a small job straight from you, or asks for a Lead. On a project the Lead has not opened yet, he sends you to the Lead.
-5. Run one seat awake at a time.
-
-A session may be opened at the project root or inside the seat's own folder. The root `CLAUDE.md` sends each session to its seat's instructions.
-
-Each folder's `.claude/settings.json` gives its seat access to `../relay`.
-
-## Requirements
-
-- Claude Code.
-- A Checker on the command line. The Foreman's instructions use the Codex CLI in read-only mode; any other model's CLI works if it can run read-only.
+Each seat's `.claude/settings.json` gives it access to `../relay`. The seats message each other directly when your setup lets sessions do that; otherwise they leave notes in `relay/between-seats.md` and tell you one is waiting.
 
 ## Credit
 
-Designed and written by ayakohi and Cygnus. The pre-build objection with a ruling, the outside-family checker, the halt on contention and the lanes were sharpened by reading [tag-team-workflow](https://github.com/SolanceLab/tag-team-workflow), [architect-loop](https://github.com/DanMcInerney/architect-loop) and [4x](https://github.com/ggwhite/4x).
+Designed and written by ayakohi and Cygnus. The objection before building, the outside-family checker and the helper errands were sharpened by reading [tag-team-workflow](https://github.com/SolanceLab/tag-team-workflow), [architect-loop](https://github.com/DanMcInerney/architect-loop) and [4x](https://github.com/ggwhite/4x).
