@@ -12,8 +12,12 @@ Status: second draft, on its first trial run.
 |---|---|---|
 | **Lead** | `desk/` | Turns your messy spec into a build design, has it reviewed, argues with the Foreman, approves his plans, talks with you, decides when the project pauses. Never touches code. |
 | **Foreman** | `build/` | Argues with the design, writes how it fits the structure and the build plan, builds section by section, summons helpers, keeps the worklogs. |
-| **Runner** | `build/.claude/agents/runner.md` | A cheap helper the Foreman sends on one mechanical errand. |
+| **Runner** | `build/.claude/agents/runner.md` | Sonnet. The Foreman sends it on one mechanical errand. |
+| **Scout** | `build/.claude/agents/scout.md` | Haiku. Finds where things live and summarizes long files, so the Foreman spends his context on building. |
+| **Reviewer** | `build/.claude/agents/reviewer.md` | Fable. Reviews the build plan once per stage, when that model is available. |
 | **Checker** | a command-line tool | A model from another family that reviews the design, the plan and the code. Read-only. |
+
+Run both seats on your strongest model. The helpers carry the cheap work, and the checker runs outside your Claude quota.
 
 You talk with the Lead. You talk to the Foreman only to open or reopen his session.
 

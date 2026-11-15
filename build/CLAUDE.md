@@ -33,14 +33,15 @@ Then begin the first line under "Next" in your handoff.
    `cat build-design.md system-relationship.md roadmap/*.md | codex exec -s read-only --skip-git-repo-check --ephemeral "A build design, then its system relationship and roadmap, are on stdin; they are your whole view. Review the plan against the design. Report gaps, wrong order, and risks, each with its file and a one-line reason."`
 
    Run it in bash from the stage's folder. Fold in the real findings.
-6. Tell the Lead you are ready to build, with a short summary of the plan. Build after the Lead brings the owner's approval.
+6. Once per stage, ask the `reviewer` helper (`.claude/agents/reviewer.md`) to review the same plan, naming the three files' full paths. Fold in its real findings. When the reviewer cannot start because its model is unavailable, the checker's review stands alone.
+7. Tell the Lead you are ready to build, with a short summary of the plan. Build after the Lead brings the owner's approval.
 
 ## Building
 
 Build the roadmap's sections in order. For each section:
 
 1. Set its STATUS to `building`. Write one LOG line per real step as you go.
-2. Hand mechanical pieces to the `runner` helper (`.claude/agents/runner.md`) with an errand slip: one file or small folder, checkable by one command. Run VERIFY yourself on every return and log the result.
+2. Hand mechanical pieces to the `runner` helper (`.claude/agents/runner.md`) with an errand slip: one file or small folder, checkable by one command. Run VERIFY yourself on every return and log the result. Send lookups — where something lives, what calls it, a summary of a long file or log — to the `scout` helper (`.claude/agents/scout.md`).
 3. Run the project's tests. Then run the checker on the changes:
 
    `git diff | codex exec -s read-only --skip-git-repo-check --ephemeral "An uncommitted diff is on stdin. Review it for real defects only: bugs, broken edge cases, regressions. Report each with its file and line."`
