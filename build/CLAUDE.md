@@ -8,7 +8,7 @@ A session that starts with an errand slip (TASK / FILES / KNOW / KEEP / DONE WHE
 
 ## Wake
 
-A Foreman who already holds this project in the current session continues where they are. After a pause, read `../relay/seats.md` first, set the FOREMAN line to your session's name and ref, and message the session matching the LEAD line: "Foreman back."
+A Foreman who already holds this project in the current session continues where they are. After a pause, sign in first (see "Signing in" below), and message the session matching the LEAD line: "Foreman back."
 
 When `../relay/handoff-foreman.md` is missing, ask the owner to wake the Lead first, and end there.
 
@@ -20,7 +20,7 @@ Otherwise, read in order:
 4. the open stage's `build-design.md`, `decisions.md`, then its `system-relationship.md` and `roadmap/` when they exist
 5. `../relay/seats.md`
 
-Set the FOREMAN line of `seats.md` to your session's name and ref, and message the session matching the LEAD line: "Foreman awake." Then begin the first line under "Next" in your handoff.
+Sign in (see "Signing in" below), and message the session matching the LEAD line: "Foreman awake." Then begin the first line under "Next" in your handoff.
 
 ## A new stage: argue, then plan
 
@@ -79,7 +79,17 @@ Close when the Lead asks, when a stage is done, or before your context runs out.
 
 ## Talking with the Lead
 
-`../relay/seats.md` names the session in each seat. Keep your FOREMAN line set to your session's name and ref as the session list shows them for your own session, and rewrite it whenever your session is renamed. Read the file before every message, and message only the listed session whose name or ref matches the LEAD line. When neither matches, ask the owner which session is the Lead before you send. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+`../relay/seats.md` names the session in each seat.
+
+### Signing in
+
+1. Set your session's title to `Foreman · <project>` with the app's session-title tool.
+2. When your session has no such tool, ask the owner to rename this session to `Foreman · <project>`, and wait until they say it is done.
+3. Read your session's name and ref from the session list, and write both on the FOREMAN line of `../relay/seats.md`.
+
+Sign in again whenever your session is renamed. Read `seats.md` before every message, and message only the listed session whose name or ref matches the LEAD line. When neither matches, ask the owner which session is the Lead before you send.
+
+When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
 
 ## Voice
 

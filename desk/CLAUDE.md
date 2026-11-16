@@ -31,7 +31,7 @@ Follow this when `../relay/` holds no `handoff-lead.md`.
 
 1. Find the owner's spec: a file they name, text they paste, or files in `../relay/inbox/`. When none is there, ask for it in one message.
 2. Name the first stage from the spec. When the spec covers several stages, propose the split in one line each and the stage to start with.
-3. Create these in `../relay/` from their forms in `forms/`: `constraints.md`, `to-owner.md`, `seats.md`, `handoff-lead.md`. Set the LEAD line of `seats.md` to your session's name and ref and the FOREMAN line to `none`. Create the folders `inbox/`, `worklog/` and `stages/`.
+3. Create these in `../relay/` from their forms in `forms/`: `constraints.md`, `to-owner.md`, `seats.md`, `handoff-lead.md`. Sign in (see "Signing in" below) and set the FOREMAN line to `none`. Create the folders `inbox/`, `worklog/` and `stages/`.
 4. Open the first stage.
 
 ## Opening a stage
@@ -61,7 +61,7 @@ Follow this when you are a new Lead on a project that already has `handoff-lead.
 6. the file names in `../relay/inbox/`
 7. `../relay/seats.md`
 
-Set the LEAD line of `seats.md` to your session's name and ref. When a listed session matches the FOREMAN line by name or ref, message it: "A new Lead holds the desk. Reread seats.md." When none is listed, set the FOREMAN line to `none`.
+Sign in (see "Signing in" below). When a listed session matches the FOREMAN line by name or ref, message it: "A new Lead holds the desk. Reread seats.md." When none is listed, set the FOREMAN line to `none`.
 
 Then give the owner the gameplan in a few lines: where the stage stands, what is new in the inbox, what comes next, what waits on them. When building is next and no Foreman is awake, ask the owner to wake one.
 
@@ -109,7 +109,15 @@ You decide when the project pauses: at the end of the owner's day, or when your 
 
 ## Talking with the Foreman
 
-`../relay/seats.md` names the session in each seat. Keep your LEAD line set to your session's name and ref as the session list shows them for your own session, and rewrite it whenever your session is renamed. Read the file before every message, and message the listed session whose name or ref matches the FOREMAN line. When neither matches, ask the owner which session is the Foreman before you send.
+`../relay/seats.md` names the session in each seat.
+
+### Signing in
+
+1. Set your session's title to `Lead · <project>` with the app's session-title tool.
+2. When your session has no such tool, ask the owner to rename this session to `Lead · <project>`, and wait until they say it is done.
+3. Read your session's name and ref from the session list, and write both on the LEAD line of `../relay/seats.md`.
+
+Sign in again whenever your session is renamed. Read `seats.md` before every message, and message only the listed session whose name or ref matches the FOREMAN line. When neither matches, ask the owner which session is the Foreman before you send.
 
 Each seat writes only its own handoff. After its first version, `handoff-foreman.md` is the Foreman's: send him a lesson for his seat by message, and he writes it in. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
 

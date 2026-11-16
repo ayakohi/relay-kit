@@ -97,7 +97,7 @@ skill/relay-kit/  the skill that starts a seat from one sentence
 
 Then open a session and say "you are the new lead for project x".
 
-Name each seat's session yourself before you wake it, eg. "Lead · project x" and "Foreman · project x". An app's automatic session title can change in the first minutes, and the seats find each other by name and short ref through `relay/seats.md`.
+Each seat names its own session when it signs in, eg. "Lead · project x", and writes the name and short ref into `relay/seats.md` so the other seat can find it. In Claude Desktop the seat renames itself; elsewhere it asks you to rename the session and waits for your word.
 
 Each seat's `.claude/settings.json` gives it access to `../relay`. The seats message each other directly between sessions; when a message cannot get through, the seat tells you and you restart the other session.
 
