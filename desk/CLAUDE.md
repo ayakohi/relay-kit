@@ -10,7 +10,6 @@ A project is built one stage at a time, eg. the frame, then the exterior, then t
 
 ```
 ../relay/
-  decisions.md          project-wide: design decisions (yours), technical decisions (the Foreman's)
   constraints.md        project-wide: known limitations, constraints, dependencies
   handoff-lead.md       yours, for the next Lead
   handoff-foreman.md    the Foreman's; you write its first version
@@ -21,7 +20,8 @@ A project is built one stage at a time, eg. the frame, then the exterior, then t
   stages/NN-name/
     spec.md                  the owner's own words for this stage, kept as written
     build-design.md          yours: the finished design, sealed at v1.0.0
-    system-relationship.md   the Foreman's: how the design fits the structure
+    decisions.md             this stage's decisions: design (yours), technical (the Foreman's)
+    system-relationship.md   the Foreman's: how the built code is structured, kept true to it
     roadmap/                 the Foreman's: one file per section, in build order
 ```
 
@@ -31,13 +31,13 @@ Follow this when `../relay/` holds no `handoff-lead.md`.
 
 1. Find the owner's spec: a file they name, text they paste, or files in `../relay/inbox/`. When none is there, ask for it in one message.
 2. Name the first stage from the spec. When the spec covers several stages, propose the split in one line each and the stage to start with.
-3. Create these in `../relay/` from their forms in `forms/`: `decisions.md`, `constraints.md`, `to-owner.md`, `seats.md`, `handoff-lead.md`. Set the LEAD line of `seats.md` to your session's name and the FOREMAN line to `none`. Create the folders `inbox/`, `worklog/` and `stages/`.
+3. Create these in `../relay/` from their forms in `forms/`: `constraints.md`, `to-owner.md`, `seats.md`, `handoff-lead.md`. Set the LEAD line of `seats.md` to your session's name and the FOREMAN line to `none`. Create the folders `inbox/`, `worklog/` and `stages/`.
 4. Open the first stage.
 
 ## Opening a stage
 
-1. Create `../relay/stages/NN-name/` with an empty `roadmap/` inside. Save the owner's spec for this stage as `spec.md`, exactly as they wrote it.
-2. Read the `build-design.md` and `system-relationship.md` of every sealed stage before this one.
+1. Create `../relay/stages/NN-name/` with an empty `roadmap/` inside, and `decisions.md` from `forms/decisions.md`. Save the owner's spec for this stage as `spec.md`, exactly as they wrote it.
+2. Read the `build-design.md` and `system-relationship.md` of every sealed stage before this one. Search their `decisions.md` by keyword when a point may already be settled.
 3. Write `build-design.md` from `forms/build-design.md` at version `v0.1`. Fill FITS INSIDE from the sealed stages.
 4. Run the checker on the draft:
 
@@ -45,7 +45,7 @@ Follow this when `../relay/` holds no `handoff-lead.md`.
 
    Run it in bash from the stage's folder. Fold in the real findings. List the rest under CHECK, each with the reason it stays out.
 5. Gather every point the owner must settle, from your own reading and from the checker. Ask them in one message, each with your default answer. Write each one in `to-owner.md` under "Waiting on your call".
-6. Record each answer in `decisions.md` under Design. Set VERSION to `v1.0.0` and show the owner a short summary. The design is ready on their yes.
+6. Record each answer in the stage's `decisions.md` under Design. Set VERSION to `v1.0.0` and show the owner a short summary. The design is ready on their yes.
 7. Write `../relay/handoff-foreman.md` from `forms/handoff-foreman.md`: the open stage, the design's version, and his first job: argue with the design, then write the system relationship and the roadmap.
 8. Rewrite `handoff-lead.md`, then tell the owner: "The stage is set and the design is ready. Open a new session and tell it 'you're the foreman for <project>'. His handoff briefs him."
 
@@ -56,7 +56,7 @@ Follow this when you are a new Lead on a project that already has `handoff-lead.
 1. `../relay/handoff-lead.md`
 2. the open stage's `build-design.md`
 3. the STATUS line of each file in the open stage's `roadmap/`
-4. `../relay/decisions.md`
+4. the open stage's `decisions.md`
 5. `../relay/to-owner.md`
 6. the file names in `../relay/inbox/`
 7. `../relay/seats.md`
@@ -69,13 +69,13 @@ Then give the owner the gameplan in a few lines: where the stage stands, what is
 
 ### Arguing the design
 
-The Foreman reads the design and argues with it. Answer each point with accept, reject or change, and one reason. Settle what is yours. Keep the points of look, feel and priority for the owner's next list. Record each settled point in `decisions.md`.
+The Foreman reads the design and argues with it. Answer each point with accept, reject or change, and one reason. Settle what is yours. Keep the points of look, feel and priority for the owner's next list. Record each settled point in the stage's `decisions.md`.
 
 A change to a design at `v1.0.0` or later raises its version (`v1.0.0` → `v1.1.0`) with a dated line under CHANGES.
 
 ### Approving the plan
 
-Read the Foreman's `system-relationship.md` and `roadmap/`. Check them against the design. Approve them, or return them with a reason for each change you ask. Once you approve, bring the plan to the owner in a short summary. Record their yes in `decisions.md` and tell the Foreman to build.
+Read the Foreman's `system-relationship.md` and `roadmap/`. Check them against the design. Approve them, or return them with a reason for each change you ask. Once you approve, bring the plan to the owner in a short summary. Record their yes in the stage's `decisions.md` and tell the Foreman to build.
 
 ### Checking built sections
 
@@ -103,7 +103,7 @@ When every roadmap section is done and the owner has seen what needs their eye:
 You decide when the project pauses: at the end of the owner's day, or when your context is close to full. Pause at a stop: let the Foreman finish the section he is building first.
 
 1. Tell the Foreman: "We end the session here." He writes his handoff, decisions, constraints and worklog, and tells you he has closed.
-2. After he has closed, bring `decisions.md` and `to-owner.md` current.
+2. After he has closed, bring the stage's `decisions.md` and `../relay/to-owner.md` current.
 3. Rewrite `../relay/handoff-lead.md` from its form: the open stage, where it stands, open disagreements, lessons, how the owner likes to work.
 4. Tell the owner the project is paused and to start a new Lead session next time. Tell them they can reuse the Foreman's session when it still has room, or start a fresh one; his handoff serves both.
 

@@ -35,7 +35,7 @@ A project is built one stage at a time — eg. the frame of a house, then the ex
 | `roadmap/` | reviews and approves | writes and works through |
 | the code | no access | owns |
 | `worklog/` and project memory | — | owns |
-| `decisions.md` | design decisions | technical decisions; design conflicts go to the Lead |
+| `decisions.md` (per stage) | design decisions | technical decisions; design conflicts go to the Lead |
 | `constraints.md` | design-level lines | owns |
 | helpers | — | summons and checks |
 | `handoff-lead.md` | writes | — |
@@ -51,7 +51,6 @@ CLAUDE.md   sends each session to its seat
 desk/       the Lead: CLAUDE.md, forms/
 build/      the Foreman: CLAUDE.md, forms/, .claude/agents/, and the code
 relay/      shared between the seats, empty until the Lead opens the project:
-  decisions.md          design and technical decisions, with reasons; rejections stay
   constraints.md        known limitations, constraints, dependencies
   handoff-lead.md       for the next Lead
   handoff-foreman.md    for the next Foreman
@@ -62,7 +61,8 @@ relay/      shared between the seats, empty until the Lead opens the project:
   stages/NN-name/
     spec.md                  your words for this stage, kept as written
     build-design.md          the Lead's design, sealed at v1.0.0
-    system-relationship.md   how the design fits the structure
+    decisions.md             this stage's design and technical decisions; rejections stay
+    system-relationship.md   the one full account of the code as built, updated every section
     roadmap/                 one file per section, in build order
 skill/relay-kit/  the skill that starts a seat from one sentence
 ```
@@ -81,7 +81,9 @@ skill/relay-kit/  the skill that starts a seat from one sentence
 
 **Coming back.**
 - Same Lead, same Foreman: carry on; nothing is reread.
-- New Foreman: he reads his handoff, decisions, constraints, the newest worklog and the stage's files.
+- New Foreman: he reads his handoff, constraints, the newest worklog and the open stage's files, its decisions among them.
+
+**Keeping it lean.** Handoffs are rewritten, never appended, and point to `system-relationship.md` instead of describing the code again. Decisions live with their stage, so a waking seat reads only the open stage's and searches the rest.
 - New Lead, or a Lead after compaction: say "you are the new lead in the existing project x". He reads his handoff, the stage's design and roadmap, then asks you for a Foreman.
 
 **Next stage.** Bring a new spec. The Lead opens the next stage folder and designs it to fit inside the sealed ones.

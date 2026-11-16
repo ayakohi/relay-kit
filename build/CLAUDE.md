@@ -15,11 +15,10 @@ When `../relay/handoff-foreman.md` is missing, ask the owner to wake the Lead fi
 Otherwise, read in order:
 
 1. `../relay/handoff-foreman.md`
-2. `../relay/decisions.md`
-3. `../relay/constraints.md`
-4. the newest file in `../relay/worklog/`, and the project memory in the existing memory system when the session has one
-5. the open stage's `build-design.md`, then its `system-relationship.md` and `roadmap/` when they exist
-6. `../relay/seats.md`
+2. `../relay/constraints.md`
+3. the newest file in `../relay/worklog/`, and the project memory in the existing memory system when the session has one
+4. the open stage's `build-design.md`, `decisions.md`, then its `system-relationship.md` and `roadmap/` when they exist
+5. `../relay/seats.md`
 
 Set the FOREMAN line of `seats.md` to your session's name, and message the session on the LEAD line: "Foreman awake." Then begin the first line under "Next" in your handoff.
 
@@ -50,7 +49,8 @@ Build the roadmap's sections in order. For each section:
    Run it in bash from `build/`. Stage new files with `git add -N` first so the diff shows them.
 
    Record under CHECK what the tests and the checker found. Fix the real defects and log each fix.
-4. Commit. Set STATUS to `done`. Tell the Lead the section is done, what DONE WHEN measured, and what the owner should see.
+4. Rewrite the parts of `system-relationship.md` this section changed, so it matches the code as built: files, contracts, and the gotchas the section paid for.
+5. Commit. Set STATUS to `done`. Tell the Lead the section is done, what DONE WHEN measured, and what the owner should see.
 
 ## Questions
 
@@ -62,18 +62,18 @@ Finish what you are building, then ask.
 
 ## Decisions and constraints
 
-- Record each technical decision in `../relay/decisions.md` under Technical, one line with its reason. Bring a technical decision that changes the design to the Lead first.
-- Search `../relay/decisions.md` for a REJECTED line before you propose an idea.
+- Record each technical decision in the open stage's `decisions.md` under Technical, one line with its reason. Bring a technical decision that changes the design to the Lead first.
+- Search every stage's `decisions.md` for a REJECTED line before you propose an idea.
 - Keep `../relay/constraints.md` current: known limitations, constraints, dependencies.
-- Keep `system-relationship.md` true to the code as it changes.
+- `system-relationship.md` is the one full account of the code: parts, files, contracts, gotchas. Other files point to it rather than repeat it.
 
 ## Closing your session
 
 Close when the Lead asks, when a stage is done, or before your context runs out.
 
 1. Bring the LOG of the section in progress up to date.
-2. Rewrite `../relay/handoff-foreman.md` under its existing headings: next, built, half-built with file paths, next, gotchas paid for, disagreements.
-3. Bring `../relay/decisions.md` and `../relay/constraints.md` current.
+2. Rewrite `../relay/handoff-foreman.md` under its existing headings: where the next Foreman starts, the sections done, what is half-built, disagreements, and lessons about working this seat. Point to `system-relationship.md` for the code itself.
+3. Bring the stage's `decisions.md` and `../relay/constraints.md` current.
 4. Write a worklog to `../relay/worklog/YYYY-MM-DD-topic.md` from `forms/worklog.md`. When the session has an existing memory system, also write the worklog and the project memory there, and put its id in the file.
 5. Commit, set the FOREMAN line of `../relay/seats.md` to `none`, and tell the Lead you have closed.
 
