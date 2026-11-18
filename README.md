@@ -101,7 +101,7 @@ skill/relay-kit/  the skill that starts a seat from one sentence
 
 Then open a session and say "you are the new lead for project x".
 
-Open each seat's session from inside the project folder when your app lets you choose: `desk/` for the Lead, `build/` for the Foreman. Claude Code reloads the CLAUDE.md files of a session's own folder after compaction, so the seat keeps its instructions; a session opened elsewhere keeps only the compaction summary.
+Open each seat's session from inside the project folder when your app lets you choose: `desk/` for the Lead, `build/` for the Foreman. Claude Code reloads the CLAUDE.md files of a session's own folder after compaction, so the seat keeps its instructions; a session opened elsewhere keeps only the compaction summary. The after-compaction reread in both seat files is untested: the trial ran on short sessions with nothing to compact.
 
 Each seat names its own session when it signs in, numbered in turn: "Lead 1 · project x", then "Lead 2 · project x" for the next Lead, and the same for Foremen. It overwrites whatever title the app gave the chat, and writes the name into `relay/seats.md` so the other seat can find it. In Claude Desktop the seat renames itself; elsewhere it asks you to rename the session and waits for your word. Leave the names to the seats.
 
