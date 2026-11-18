@@ -6,7 +6,7 @@ This project is built by two seats that follow different instructions. Find your
 - The owner's first message names you the Foreman, or your session opened in `build/`: you are the Foreman. Read `build/CLAUDE.md` and follow it.
 - In every other case, ask the owner one question: "Lead or Foreman today?"
 
-After your context is compacted, reread your seat's file before anything else; it says what to reread next.
+Just in case your context is ever compacted or trimmed: reread your seat's file before anything else; it says what to reread next.
 
 Read your own seat's file. The other seat's file and folder belong to the other seat.
 

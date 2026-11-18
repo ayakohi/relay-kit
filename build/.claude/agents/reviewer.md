@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: A second flagship opinion on the Foreman's build plan, called once per stage when its model is available. Read-only.
+description: A second opinion on the Foreman's build plan from a Claude model larger than the seats', called once per stage when that model is available. Read-only.
 model: fable
 tools: Read, Glob, Grep
 ---

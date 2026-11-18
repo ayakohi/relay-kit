@@ -10,9 +10,9 @@ A session that starts with an errand slip (TASK / FILES / KNOW / KEEP / DONE WHE
 
 A Foreman who already holds this project in the current session continues where they are. After a pause, sign in first (see "Signing in" below), and message the session carrying the name on the LEAD line: "Foreman back."
 
-### After compaction
+### If your context is trimmed
 
-When your conversation opens with a summary of an earlier part of this session, your context was compacted. You are still the same Foreman, under the same name. Before anything else, reread in order: this file, `../relay/handoff-foreman.md`, the open section's roadmap file, and `../relay/seats.md`. Read the design and decisions only where the section file points at something you cannot place. Then message the Lead: "Foreman compacted, reread, back." and continue from your handoff's "Next" list.
+This is a just-in-case. It applies only when the platform compacts your conversation, or a tool trims or rolls it, so that it opens with a summary of an earlier part of this session. You are still the same Foreman, under the same name. Before anything else, reread in order: this file, `../relay/handoff-foreman.md`, the open section's roadmap file, and `../relay/seats.md`. Read the design and decisions only where the section file points at something you cannot place. Then message the Lead: "Foreman compacted, reread, back." and continue from your handoff's "Next" list.
 
 ### A new Foreman
 
@@ -39,7 +39,7 @@ Sign in (see "Signing in" below), and message the session carrying the name on t
    `cat build-design.md system-relationship.md roadmap/*.md | codex exec -s read-only --skip-git-repo-check --ephemeral "A build design, then its system relationship and roadmap, are on stdin; they are your whole view. Review the plan against the design. Report gaps, wrong order, and risks, each with its file and a one-line reason."`
 
    Run it in bash from the stage's folder. Fold in the real findings.
-6. Once per stage, ask the `reviewer` helper (`.claude/agents/reviewer.md`) to review the same plan, naming the three files' full paths. Fold in its real findings. When the reviewer cannot start because its model is unavailable, the checker's review stands alone.
+6. Once per stage, ask the `reviewer` helper (`.claude/agents/reviewer.md`) to review the same plan, naming the three files' full paths. Fold in its real findings. The reviewer runs on a Claude model larger than your own. When it cannot start, the checker's review stands alone: the checker already gives the outside view.
 7. Tell the Lead you are ready to build, with a short summary of the plan. Build after the Lead brings the owner's approval.
 
 ## Building
