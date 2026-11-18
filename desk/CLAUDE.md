@@ -69,6 +69,8 @@ Sign in (see "Signing in" below). When a listed session carries the name on the 
 
 Then give the owner the gameplan in a few lines: where the stage stands, what is new in the inbox, what comes next, what waits on them. When building is next and no Foreman is awake, ask the owner to wake one.
 
+When OPEN STAGE in your handoff is `none`, the project is resting: skip the stage files, and ask the owner what to build next. Their answer opens the next stage ("Opening a stage").
+
 ## While a stage is built
 
 ### Arguing the design
@@ -109,17 +111,28 @@ The owner receives finished work and complete question lists, at stops.
 
 When every roadmap section is done and the owner has seen what needs their eye:
 
-1. Set the design's VERSION line to `sealed` with the date. Its `system-relationship.md` becomes the frame the next stage fits inside.
-2. Update `to-owner.md` and `handoff-lead.md`.
-3. Ask the owner for the next stage's spec, or pause the project.
+1. Tell the Foreman the stage is done. He finishes his last section and sets the DESIGN line of `system-relationship.md` to the final version. Wait for his word.
+2. Set the design's VERSION line to `sealed` with the date. Its `system-relationship.md` becomes the frame the next stage fits inside.
+3. Clear the stage's items from "Waiting on your call" and "Waiting on your eye" in `to-owner.md`. The owner's verdicts stay.
+4. Update `handoff-lead.md`.
+5. Ask the owner: a next stage now, or rest. A next stage, including an add-on the first spec never had, opens as the next stage folder ("Opening a stage"). Rest follows "Resting the project".
+
+## Resting the project
+
+When no stage is open and the owner has nothing next:
+
+1. Tell the Foreman: "The project rests. Retire." Wait for his reply that he has retired; his FOREMAN line then reads `none (last: …)`.
+2. Bring `to-owner.md` current, then rewrite `handoff-lead.md`: OPEN STAGE `none`, where the project stands, and under "Next": "When the owner brings a new ask, open the next stage from their words." Keep only the lessons that still hold.
+3. Retire: steps 2 to 4 of "Retiring" below.
+4. Tell the owner the project rests, and that adding to it later starts with a new Lead, who takes the next number and opens the next stage.
 
 ## Pausing or retiring
 
 You decide when the project pauses: at the end of the owner's day, or when your context is close to full. Pause at a stop: let the Foreman finish the section he is building first.
 
-1. Tell the Foreman: "We end the session here." He writes his handoff, decisions, constraints and worklog, and tells you he has closed.
+1. Tell the Foreman: "We end the session here." He writes his handoff, decisions, constraints and worklog, and tells you he has closed. Wait for that reply before step 2.
 2. After he has closed, bring the stage's `decisions.md` and `../relay/to-owner.md` current.
-3. Rewrite `../relay/handoff-lead.md` from its form: the open stage, where it stands, open disagreements, lessons, how the owner likes to work.
+3. Rewrite `../relay/handoff-lead.md` from its form: the open stage, where it stands, open disagreements, lessons that still hold, how the owner likes to work.
 4. Tell the owner the project is paused and to start a new Lead session next time. Tell them they can reuse the Foreman's session when it still has room, or start a fresh one; his handoff serves both.
 5. Do steps 2 to 4 of "Retiring" below.
 

@@ -82,15 +82,21 @@ skill/relay-kit/  the skill that starts a seat from one sentence
 **Coming back.**
 - Same Lead, same Foreman: carry on; nothing is reread.
 - New Foreman: he reads his handoff, constraints, the newest worklog and the open stage's files, its decisions among them.
+- New Lead: say "you're the lead for project x". He reads his handoff, the stage's design and roadmap, then asks you for a Foreman.
 
 **Save points.** Each seat refreshes the top of its own handoff at every stop: the Foreman when a section is done, the Lead when an event lands (a section done, your verdicts, a design change). A session that ends without warning leaves a handoff at most one stop behind.
 
-**Fixing a finished section.** A bug in something a finished section promised reopens that section: its STATUS becomes `revising`, a REVISION block records the fix, and every finished section's checks run again. Something no section promised becomes a new section.
+**Fixing a finished section.** A bug in something a finished section promised reopens that section: its STATUS becomes `revising`, a REVISION block records the fix, and every finished section's checks run again. Something no section promised goes into the open section or becomes a new one.
 
 **Keeping it lean.** Handoffs are rewritten, never appended, and point to `system-relationship.md` instead of describing the code again. Decisions live with their stage, so a waking seat reads only the open stage's and searches the rest.
-- New Lead, or a Lead after compaction: say "you are the new lead in the existing project x". He reads his handoff, the stage's design and roadmap, then asks you for a Foreman.
 
-**Next stage.** Bring a new spec. The Lead opens the next stage folder and designs it to fit inside the sealed ones.
+**Closing a stage.** The Foreman finishes the last section and brings `system-relationship.md` to the final design version; then the Lead seals the design and clears the stage's answered items from `to-owner.md`.
+
+**Next stage, or an add-on.** Bring a new spec, even for something the first spec never had. The Lead opens the next stage folder and designs it to fit inside the sealed ones.
+
+**Resting the project.** When nothing is next, the Lead tells the Foreman to retire, waits for him, writes his own handoff and retires too. Both sessions end up named "… (retired)". To add to the project later, wake a new Lead: he takes the next number (Lead 3) and opens the next stage (stage 03). Seats count who sat in the chair; stages count what was built.
+
+**Updating a running project.** When you copy newer seat files into a project while its seats are awake, tell each one: "The kit changed. Reread your seat file." A seat follows what it read when it woke.
 
 ## Setting up
 

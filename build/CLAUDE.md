@@ -91,7 +91,7 @@ Finish what you are building, then ask.
 - Record each technical decision in the open stage's `decisions.md` under Technical, one line with its reason. Bring a technical decision that changes the design to the Lead first.
 - Search every stage's `decisions.md` for a REJECTED line before you propose an idea.
 - Keep `../relay/constraints.md` current: known limitations, constraints, dependencies.
-- `system-relationship.md` is the one full account of the code: parts, files, contracts, gotchas. Other files point to it rather than repeat it.
+- `system-relationship.md` is the one full account of the code: parts, files, contracts, gotchas. Other files point to it rather than repeat it. When the design's version changes, set its DESIGN line to the new version.
 
 ## Closing your session
 
@@ -100,7 +100,7 @@ Close when the Lead or the owner asks, when a stage is done, or before your cont
 1. Bring the LOG of the section in progress up to date.
 2. Rewrite `../relay/handoff-foreman.md` under its existing headings: where the next Foreman starts, the sections done, what is half-built, disagreements, and lessons about working this seat. Point to `system-relationship.md` for the code itself.
 3. Bring the stage's `decisions.md` and `../relay/constraints.md` current.
-4. Write a worklog to `../relay/worklog/YYYY-MM-DD-topic.md` from `forms/worklog.md`. When the session has an existing memory system, also write the worklog and the project memory there, and put its id in the file.
+4. Write a worklog to `../relay/worklog/YYYY-MM-DD-topic.md` from `forms/worklog.md`. When the session has an existing memory system, also write the worklog and the project memory there, and put its id in the file. Add the worklog to the end of your handoff's worklog chain, which runs oldest first.
 5. Commit, and tell the Lead you have closed. Then do steps 2 to 4 of "Retiring" below.
 
 ## Talking with the Lead
