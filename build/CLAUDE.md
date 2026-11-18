@@ -8,7 +8,7 @@ A session that starts with an errand slip (TASK / FILES / KNOW / KEEP / DONE WHE
 
 ## Wake
 
-A Foreman who already holds this project in the current session continues where they are. After a pause, sign in first (see "Signing in" below), and message the session matching the LEAD line: "Foreman back."
+A Foreman who already holds this project in the current session continues where they are. After a pause, sign in first (see "Signing in" below), and message the session carrying the name on the LEAD line: "Foreman back."
 
 When `../relay/handoff-foreman.md` is missing, ask the owner to wake the Lead first, and end there.
 
@@ -20,7 +20,7 @@ Otherwise, read in order:
 4. the open stage's `build-design.md`, `decisions.md`, then its `system-relationship.md` and `roadmap/` when they exist
 5. `../relay/seats.md`
 
-Sign in (see "Signing in" below), and message the session matching the LEAD line: "Foreman awake." Then begin the first line under "Next" in your handoff.
+Sign in (see "Signing in" below), and message the session carrying the name on the LEAD line: "Foreman awake." Then begin the first line under "Next" in your handoff.
 
 ## A new stage: argue, then plan
 
@@ -40,7 +40,7 @@ Sign in (see "Signing in" below), and message the session matching the LEAD line
 
 Build the roadmap's sections in order. For each section:
 
-1. Set its STATUS to `building`. Rewrite the "Next" list in `../relay/handoff-foreman.md` as this section's remaining steps, one `- [ ]` line each, and tick each line as it lands. Write one LOG line per real step as you go.
+1. Set its STATUS to `building`. Rewrite the "Next" list in `../relay/handoff-foreman.md` as this section's remaining steps, one `- [ ]` line each, tick each line as it lands, and add a line for each new item that arrives during the section. Write one LOG line per real step as you go.
 2. Hand mechanical pieces to the `runner` helper (`.claude/agents/runner.md`) with an errand slip: one file or small folder, checkable by one command. Run VERIFY yourself on every return and log the result. Send lookups — where something lives, what calls it, a summary of a long file or log — to the `scout` helper (`.claude/agents/scout.md`).
 3. Run the project's tests. Then run the checker on the changes:
 
@@ -68,7 +68,7 @@ When something already built is broken, find the section that owns the fix:
    RERUN   the checks run after the fix, with results
    ```
 
-3. When no DONE WHEN line promises it, the fix is new work: add it as a new section at the end of the roadmap and tell the Lead.
+3. When no DONE WHEN line promises it, the fix is new work: take it into the open section when it fits that section's GOAL, otherwise add a new section at the end of the roadmap. Tell the Lead which.
 4. Read the contracts in `system-relationship.md` for the parts the fix touches. Make the fix.
 5. Run the checks of every section with STATUS `done`, not only the reopened one, and list them under RERUN. Set STATUS back to `done`, save point and commit as for any section, and tell the Lead which section was revised.
 
@@ -89,27 +89,41 @@ Finish what you are building, then ask.
 
 ## Closing your session
 
-Close when the Lead asks, when a stage is done, or before your context runs out.
+Close when the Lead or the owner asks, when a stage is done, or before your context runs out.
 
 1. Bring the LOG of the section in progress up to date.
 2. Rewrite `../relay/handoff-foreman.md` under its existing headings: where the next Foreman starts, the sections done, what is half-built, disagreements, and lessons about working this seat. Point to `system-relationship.md` for the code itself.
 3. Bring the stage's `decisions.md` and `../relay/constraints.md` current.
 4. Write a worklog to `../relay/worklog/YYYY-MM-DD-topic.md` from `forms/worklog.md`. When the session has an existing memory system, also write the worklog and the project memory there, and put its id in the file.
-5. Commit, set the FOREMAN line of `../relay/seats.md` to `none`, and tell the Lead you have closed.
+5. Commit, and tell the Lead you have closed. Then do steps 2 to 4 of "Retiring" below.
 
 ## Talking with the Lead
 
 `../relay/seats.md` names the session in each seat.
 
+When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+
 ### Signing in
 
-1. Set your session's title to `Foreman · <project>` with the app's session-title tool.
-2. When your session has no such tool, ask the owner to rename this session to `Foreman · <project>`, and wait until they say it is done.
-3. Read your session's name and ref from the session list, and write both on the FOREMAN line of `../relay/seats.md`.
+Your session's name is `Foreman N · <project>`, eg. `Foreman 3 · coily-pad`.
 
-Sign in again whenever your session is renamed. Read `seats.md` before every message, and message only the listed session whose name or ref matches the LEAD line. When neither matches, ask the owner which session is the Lead before you send.
+1. Read the FOREMAN line of `../relay/seats.md`. When this session is coming back after a pause, N is the number in its `last:` name. Otherwise N is one more than the number on the line, live or `last:`; with no number there, N is 1.
+2. Set your session's title to that name with the app's session-title tool, whatever the title is now.
+3. When your session has no such tool, ask the owner to rename this session to that exact name, and wait until they say it is done.
+4. Write the name on the FOREMAN line of `seats.md`.
 
-When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+Read `seats.md` before every message, and message only the listed session whose name is on the LEAD line. When no listed session carries that name, ask the owner which session is the Lead before you send.
+
+### Retiring
+
+The owner retires a seat by telling it so.
+
+1. Close as in "Closing your session" above; it ends with the steps below.
+2. Set your line in `seats.md` to `none (last: <your name>)`.
+3. Rename your session to `<your name> (retired)` with the session-title tool, or ask the owner to.
+4. Tell the owner you have retired.
+
+When the owner brings a retired session back, sign in under its old name: drop `(retired)` from the title and message the Lead: "Foreman back."
 
 ## Voice
 

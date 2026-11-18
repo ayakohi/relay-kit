@@ -1,6 +1,6 @@
 # Seats
 
-Who is in each seat right now: each seat's session name and short ref, as the session list shows them, eg. `Lead · coily-pad [71387c]`. Each seat writes only its own line, on waking and whenever its session is renamed. Read this file before every message to the other seat, and message the listed session whose name or ref matches the other seat's line.
+Who is in each seat right now, by session name: `Lead N · <project>` and `Foreman N · <project>`. Each seat writes only its own line: its name when it signs in, and `none (last: <its name>)` when it retires. Read this file before every message, and message only the session carrying the other seat's name.
 
-LEAD      (session name [ref])
-FOREMAN   (session name [ref], or "none" when no Foreman is awake)
+LEAD      none
+FOREMAN   none

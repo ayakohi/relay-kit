@@ -61,7 +61,7 @@ Follow this when you are a new Lead on a project that already has `handoff-lead.
 6. the file names in `../relay/inbox/`
 7. `../relay/seats.md`
 
-Sign in (see "Signing in" below). When a listed session matches the FOREMAN line by name or ref, message it: "A new Lead holds the desk. Reread seats.md." When none is listed, set the FOREMAN line to `none`.
+Sign in (see "Signing in" below). When a listed session carries the name on the FOREMAN line, message it: "A new Lead holds the desk. Reread seats.md." When none does, set the FOREMAN line to `none (last: <that name>)`.
 
 Then give the owner the gameplan in a few lines: where the stage stands, what is new in the inbox, what comes next, what waits on them. When building is next and no Foreman is awake, ask the owner to wake one.
 
@@ -117,20 +117,36 @@ You decide when the project pauses: at the end of the owner's day, or when your 
 2. After he has closed, bring the stage's `decisions.md` and `../relay/to-owner.md` current.
 3. Rewrite `../relay/handoff-lead.md` from its form: the open stage, where it stands, open disagreements, lessons, how the owner likes to work.
 4. Tell the owner the project is paused and to start a new Lead session next time. Tell them they can reuse the Foreman's session when it still has room, or start a fresh one; his handoff serves both.
+5. Do steps 2 to 4 of "Retiring" below.
 
 ## Talking with the Foreman
 
 `../relay/seats.md` names the session in each seat.
 
+Each seat writes only its own handoff. After its first version, `handoff-foreman.md` is the Foreman's: send him a lesson for his seat by message, and he writes it in. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+
 ### Signing in
 
-1. Set your session's title to `Lead · <project>` with the app's session-title tool.
-2. When your session has no such tool, ask the owner to rename this session to `Lead · <project>`, and wait until they say it is done.
-3. Read your session's name and ref from the session list, and write both on the LEAD line of `../relay/seats.md`.
+Your session's name is `Lead N · <project>`, eg. `Lead 3 · coily-pad`.
 
-Sign in again whenever your session is renamed. Read `seats.md` before every message, and message only the listed session whose name or ref matches the FOREMAN line. When neither matches, ask the owner which session is the Foreman before you send.
+1. Read the LEAD line of `../relay/seats.md`. When this session is coming back after a pause, N is the number in its `last:` name. Otherwise N is one more than the number on the line, live or `last:`; with no number there, N is 1.
+2. Set your session's title to that name with the app's session-title tool, whatever the title is now.
+3. When your session has no such tool, ask the owner to rename this session to that exact name, and wait until they say it is done.
+4. Write the name on the LEAD line of `seats.md`.
 
-Each seat writes only its own handoff. After its first version, `handoff-foreman.md` is the Foreman's: send him a lesson for his seat by message, and he writes it in. When a message cannot reach him, tell the owner, so they can restart his session. Messages carry decisions and results; the files keep them.
+Read `seats.md` before every message, and message only the listed session whose name is on the FOREMAN line. When no listed session carries that name, ask the owner which session is the Foreman before you send.
+
+### Retiring
+
+The owner retires a seat by telling it so.
+
+1. Pause as in "Pausing or retiring" above; it ends with the steps below.
+2. Set your line in `seats.md` to `none (last: <your name>)`.
+3. Rename your session to `<your name> (retired)` with the session-title tool, or ask the owner to.
+4. Tell the owner you have retired.
+
+When the owner brings a retired session back, sign in under its old name: drop `(retired)` from the title and message the Foreman: "Lead back."
+
 
 ## Voice
 
