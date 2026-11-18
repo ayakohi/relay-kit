@@ -4,11 +4,12 @@ For the next Foreman. The Lead writes the first version; the Foreman keeps it af
 
 OPEN STAGE  stages/NN-name, design vX.Y.Z
 
-## Next
-(The first line is the next Foreman's first job, with the roadmap file to open.)
+## Next — section NN
+(The open section's remaining steps, ticked as they land. The roadmap file to open goes on the first line.)
+- [ ] step
 
 ## Done
-(Sections done, one line, eg. "01–05 done, latest commit abc123". The code: see system-relationship.md.)
+(Sections done, one line, eg. "01–05 done, 04 revised once, latest commit abc123". The code: see system-relationship.md.)
 
 ## Half-built
 (File paths, and where the work stopped.)

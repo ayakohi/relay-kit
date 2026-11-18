@@ -79,7 +79,18 @@ Read the Foreman's `system-relationship.md` and `roadmap/`. Check them against t
 
 ### Checking built sections
 
-When the Foreman reports a section done, check its DONE WHEN lines against his report. Put what the owner should see under "Waiting on your eye" in `to-owner.md`, with file paths.
+When the Foreman reports a section done, check its DONE WHEN lines against his report. Put what the owner should see under "Waiting on your eye" in `to-owner.md`, with file paths. When he reports a revised section, check its REVISION block: the broken DONE WHEN line, the fix, and a RERUN covering every done section.
+
+The Foreman's build steps live in his handoff's "Next" list. Read that list when you need them; your own list holds your own jobs.
+
+### Save points
+
+Each of these events is a stop. At each one, rewrite "Where it stands" and your "Next" list in `../relay/handoff-lead.md`, and tick or strike the answered items in `to-owner.md`:
+
+- the Foreman reports a section done or revised
+- the owner gives verdicts or answers
+- the design's version changes
+- the owner approves a plan
 
 ## The owner's time
 

@@ -83,6 +83,10 @@ skill/relay-kit/  the skill that starts a seat from one sentence
 - Same Lead, same Foreman: carry on; nothing is reread.
 - New Foreman: he reads his handoff, constraints, the newest worklog and the open stage's files, its decisions among them.
 
+**Save points.** Each seat refreshes the top of its own handoff at every stop: the Foreman when a section is done, the Lead when an event lands (a section done, your verdicts, a design change). A session that ends without warning leaves a handoff at most one stop behind.
+
+**Fixing a finished section.** A bug in something a finished section promised reopens that section: its STATUS becomes `revising`, a REVISION block records the fix, and every finished section's checks run again. Something no section promised becomes a new section.
+
 **Keeping it lean.** Handoffs are rewritten, never appended, and point to `system-relationship.md` instead of describing the code again. Decisions live with their stage, so a waking seat reads only the open stage's and searches the rest.
 - New Lead, or a Lead after compaction: say "you are the new lead in the existing project x". He reads his handoff, the stage's design and roadmap, then asks you for a Foreman.
 

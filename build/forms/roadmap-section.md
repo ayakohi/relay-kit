@@ -1,6 +1,6 @@
 # NN — section name
 
-STATUS      planned | building | waiting | done
+STATUS      planned | building | waiting | revising | done
 DEPENDS ON  sections or decisions this needs first
 GOAL        what works when this section is done
 SCOPE       files in play
@@ -12,3 +12,5 @@ WAITING ON  the question, when STATUS is waiting
 
 ## CHECK
 (What the tests and the checker found.)
+
+(REVISION blocks go below this line, oldest first, when the section is reopened.)

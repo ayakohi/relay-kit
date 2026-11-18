@@ -40,7 +40,7 @@ Sign in (see "Signing in" below), and message the session matching the LEAD line
 
 Build the roadmap's sections in order. For each section:
 
-1. Set its STATUS to `building`. Write one LOG line per real step as you go.
+1. Set its STATUS to `building`. Rewrite the "Next" list in `../relay/handoff-foreman.md` as this section's remaining steps, one `- [ ]` line each, and tick each line as it lands. Write one LOG line per real step as you go.
 2. Hand mechanical pieces to the `runner` helper (`.claude/agents/runner.md`) with an errand slip: one file or small folder, checkable by one command. Run VERIFY yourself on every return and log the result. Send lookups — where something lives, what calls it, a summary of a long file or log — to the `scout` helper (`.claude/agents/scout.md`).
 3. Run the project's tests. Then run the checker on the changes:
 
@@ -50,7 +50,27 @@ Build the roadmap's sections in order. For each section:
 
    Record under CHECK what the tests and the checker found. Fix the real defects and log each fix.
 4. Rewrite the parts of `system-relationship.md` this section changed, so it matches the code as built: files, contracts, and the gotchas the section paid for.
-5. Commit. Set STATUS to `done`. Tell the Lead the section is done, what DONE WHEN measured, and what the owner should see.
+5. Save point: in `../relay/handoff-foreman.md`, rewrite "Next" as the next section's steps and add this section to "Done".
+6. Commit. Set STATUS to `done`. Tell the Lead the section is done, what DONE WHEN measured, and what the owner should see.
+
+## Fixing a finished section
+
+When something already built is broken, find the section that owns the fix:
+
+1. Read the DONE WHEN lines of every section with STATUS `done`.
+2. When a DONE WHEN line promises the broken behaviour, that section owns the fix. Set its STATUS to `revising` and add a block at the bottom of its file:
+
+   ```
+   ## REVISION N — YYYY-MM-DD
+   BROKEN  what fails, and which DONE WHEN line it breaks
+   CAUSE   the code fact
+   FIX     what changed, with its decision id
+   RERUN   the checks run after the fix, with results
+   ```
+
+3. When no DONE WHEN line promises it, the fix is new work: add it as a new section at the end of the roadmap and tell the Lead.
+4. Read the contracts in `system-relationship.md` for the parts the fix touches. Make the fix.
+5. Run the checks of every section with STATUS `done`, not only the reopened one, and list them under RERUN. Set STATUS back to `done`, save point and commit as for any section, and tell the Lead which section was revised.
 
 ## Questions
 
