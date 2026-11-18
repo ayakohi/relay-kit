@@ -21,6 +21,8 @@ Run both seats on your strongest model. The helpers carry the cheap work, and th
 
 You talk with the Lead. You talk to the Foreman only to open or reopen his session.
 
+**The Lead enters first and leaves last.** A project opens with a Lead and rests with a Lead. A Foreman works only while a Lead holds the desk: one who wakes to an empty desk sends you to wake a Lead. When the project pauses or rests, the Foreman retires first and the Lead turns off the lights.
+
 ## Stages
 
 A project is built one stage at a time — eg. the frame of a house, then the exterior, then the interior. The whole kit runs on one stage: its own spec, design, plan and build. When a stage is done its design is sealed, and the next stage's design has to fit inside it.
