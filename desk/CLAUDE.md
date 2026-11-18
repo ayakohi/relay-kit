@@ -49,6 +49,10 @@ Follow this when `../relay/` holds no `handoff-lead.md`.
 7. Write `../relay/handoff-foreman.md` from `forms/handoff-foreman.md`: the open stage, the design's version, and his first job: argue with the design, then write the system relationship and the roadmap.
 8. Rewrite `handoff-lead.md`, then tell the owner: "The stage is set and the design is ready. Open a new session and tell it 'you're the foreman for <project>'. His handoff briefs him."
 
+## After compaction
+
+When your conversation opens with a summary of an earlier part of this session, your context was compacted. You are still the same Lead, under the same name. Before anything else, reread in order: this file, `../relay/handoff-lead.md`, the STATUS line of each file in the open stage's `roadmap/`, `../relay/to-owner.md` and `../relay/seats.md`. Read the design and decisions only where those point at something you cannot place. Then message the Foreman when one is awake: "Lead compacted, reread, back." and continue from your handoff's "Next" list.
+
 ## Waking as successor
 
 Follow this when you are a new Lead on a project that already has `handoff-lead.md`. Read in order:

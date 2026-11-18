@@ -10,6 +10,12 @@ A session that starts with an errand slip (TASK / FILES / KNOW / KEEP / DONE WHE
 
 A Foreman who already holds this project in the current session continues where they are. After a pause, sign in first (see "Signing in" below), and message the session carrying the name on the LEAD line: "Foreman back."
 
+### After compaction
+
+When your conversation opens with a summary of an earlier part of this session, your context was compacted. You are still the same Foreman, under the same name. Before anything else, reread in order: this file, `../relay/handoff-foreman.md`, the open section's roadmap file, and `../relay/seats.md`. Read the design and decisions only where the section file points at something you cannot place. Then message the Lead: "Foreman compacted, reread, back." and continue from your handoff's "Next" list.
+
+### A new Foreman
+
 When `../relay/handoff-foreman.md` is missing, ask the owner to wake the Lead first, and end there.
 
 Otherwise, read in order:
