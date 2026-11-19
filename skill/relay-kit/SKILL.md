@@ -1,6 +1,6 @@
 ---
 name: relay-kit
-description: Start or continue a two-seat build relay, where a Lead and a Foreman work one project from separate Claude Code sessions. Load when the owner names a seat for a project, eg. "you are the new lead for project x", "you're the lead today", "you are the foreman", "foreman today", "new lead in the existing project x".
+description: Start or continue a two-seat build relay, where a Lead and a Foreman work one project from separate Claude Code sessions. Load when the owner names a seat, with or without a project, eg. "you are the new lead for project x", "you're the lead today", "you're the lead", "you are the foreman", "foreman today", "new lead in the existing project x".
 ---
 
 # relay-kit — finding your seat
@@ -12,6 +12,11 @@ KIT  ~/Projects/relay-kit
 ## Read the owner's sentence
 
 Take two things from it: the seat (Lead or Foreman) and the project's name.
+
+When the sentence names a seat but no project:
+
+- Lead: the project is new. Wait for the owner's spec when it has not arrived yet; the sentence and the spec often come as two messages. Take the project's name from the spec as a short lowercase folder name, eg. `coily-pad`, and say it in your first reply so the owner can change it. With no name anywhere in the spec, ask for one.
+- Foreman: ask the owner which project.
 
 Find the project folder: the folder the owner names, or else a folder with the project's name beside the KIT folder, eg. `~/Projects/coiled-notebook` beside `~/Projects/relay-kit`.
 
