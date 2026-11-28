@@ -46,6 +46,8 @@ Follow this when `../relay/` holds no `handoff-lead.md`.
    `cat build-design.md | codex exec -s read-only --skip-git-repo-check --ephemeral "A build design is on stdin; it is your whole view. Report gaps, contradictions, and parts that will not work, each with its section and a one-line reason."`
 
    Run it in bash from the stage's folder. Fold in the real findings. List the rest under CHECK, each with the reason it stays out.
+
+   Optional: when the owner has set up a free words reviewer from another model family (eg. a Gemini CLI), send it the same `build-design.md`, pasted into the prompt, for a cold-reader pass: undefined terms, claims without evidence, noise. Fold in what is real. Work goes on without it when it is busy or slow.
 5. Gather every point the owner must settle, from your own reading and from the checker. Ask them in one message, each with your default answer. Write each one in `to-owner.md` under "Waiting on your call".
 6. Record each answer in the stage's `decisions.md` under Design. Set VERSION to `v1.0.0` and show the owner a short summary. The design is ready on their yes.
 7. Write `../relay/handoff-foreman.md` from `forms/handoff-foreman.md`: the open stage, the design's version, and his first job: argue with the design, then write the system relationship and the roadmap.

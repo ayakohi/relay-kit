@@ -42,6 +42,8 @@ Sign in (see "Signing in" below), and message the session carrying the name on t
 
    Run it in bash from the stage's folder. Fold in the real findings.
 6. Once per stage, ask the `reviewer` helper (`.claude/agents/reviewer.md`) to review the same plan, naming the three files' full paths. Fold in its real findings. The reviewer runs on a Claude model larger than your own. When it cannot start, the checker's review stands alone: the checker already gives the outside view.
+
+   Optional: when the owner has set up a free adversary reviewer from another model family (eg. a Grok CLI), send it the one roadmap section with the most risk, pasted into the prompt, and ask for the bad day that breaks it. Send one section at a time; free seats are slow, a few minutes for a small section. Fold in what is real. Work goes on without it.
 7. Tell the Lead you are ready to build, with a short summary of the plan. Build after the Lead brings the owner's approval.
 
 ## Building

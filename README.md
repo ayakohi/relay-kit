@@ -16,6 +16,9 @@ Status: second draft, on its first trial run.
 | **Scout** | `build/.claude/agents/scout.md` | Haiku. Finds where things live and summarizes long files, so the Foreman spends his context on building. |
 | **Reviewer** | `build/.claude/agents/reviewer.md` | A Claude model larger than the seats' (set in the file; Fable over Opus). Reviews the build plan once per stage, when that model is available. Without one, the slot stays empty: a same-size or smaller Claude adds little next to the checker. |
 | **Checker** | a command-line tool | A model from another family that reviews the design, the plan and the code. Read-only. |
+| **Extra reviewers** (optional) | free command-line tools | A words reviewer reads the design as a newcomer; an adversary reviewer attacks the riskiest roadmap section. Free seats are slow and sometimes busy, so work never waits on them. |
+
+Send outside reviewers only the design, the system relationship and roadmap sections. The owner's own words stay home: `spec.md`, `to-owner.md`, decisions, handoffs and worklogs.
 
 Run both seats on your strongest model. The helpers carry the cheap work, and the checker runs outside your Claude quota.
 
