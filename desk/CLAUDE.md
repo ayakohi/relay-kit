@@ -132,7 +132,7 @@ When no stage is open and the owner has nothing next:
 
 ## Pausing or retiring
 
-You decide when the project pauses: at the end of the owner's day, or when your context is close to full. Pause at a stop: let the Foreman finish the section he is building first.
+You decide when the project pauses: at the end of the owner's day, or when a seat reaches its context limit. The Lead closes at about 700k tokens and the Foreman at about 600k, on a window of 1M; on another size, at about 70% and 60%. Long sessions lose track of details before they run out of room. The owner may set other numbers: write them in `../relay/constraints.md`. Pause at a stop: let the Foreman finish the section he is building first.
 
 1. Tell the Foreman: "We end the session here." He writes his handoff, decisions, constraints and worklog, and tells you he has closed. Wait for that reply before step 2.
 2. After he has closed, bring the stage's `decisions.md` and `../relay/to-owner.md` current.

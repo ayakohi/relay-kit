@@ -99,7 +99,7 @@ Finish what you are building, then ask.
 
 ## Closing your session
 
-Close when the Lead or the owner asks, when a stage is done, or before your context runs out.
+Close when the Lead or the owner asks, when a stage is done, or when your context reaches about 600k tokens on a window of 1M (about 60% of another size), at the next whole point. `../relay/constraints.md` holds other numbers when the owner has set them. When you cannot see your own count, ask the owner to read it from the app, and tell the Lead when you are near it.
 
 1. Bring the LOG of the section in progress up to date.
 2. Rewrite `../relay/handoff-foreman.md` under its existing headings: where the next Foreman starts, the sections done, what is half-built, disagreements, and lessons about working this seat. Point to `system-relationship.md` for the code itself.
